@@ -268,6 +268,12 @@
     <Compile Include="Поставщики.Designer.cs">
       <DependentUpon>Поставщики.cs</DependentUpon>
     </Compile>
+    <Compile Include="СписаниеТоваров.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="СписаниеТоваров.Designer.cs">
+      <DependentUpon>СписаниеТоваров.cs</DependentUpon>
+    </Compile>
     <Compile Include="Товаровед.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -347,6 +353,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Поставщики.resx">
       <DependentUpon>Поставщики.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="СписаниеТоваров.resx">
+      <DependentUpon>СписаниеТоваров.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Товаровед.resx">
       <DependentUpon>Товаровед.cs</DependentUpon>

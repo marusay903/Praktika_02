@@ -59,13 +59,14 @@ namespace practika_kozlova
             this.comboBox4 = new System.Windows.Forms.ComboBox();
             this.comboBox5 = new System.Windows.Forms.ComboBox();
             this.button6 = new System.Windows.Forms.Button();
-            this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.btnPrevPage = new System.Windows.Forms.Button();
             this.btnNextPage = new System.Windows.Forms.Button();
             this.labelPageInfo = new System.Windows.Forms.Label();
             this.label9 = new System.Windows.Forms.Label();
             this.comboBox6 = new System.Windows.Forms.ComboBox();
             this.labelTotalCount = new System.Windows.Forms.Label();
+            this.button4 = new System.Windows.Forms.Button();
+            this.pictureBox1 = new System.Windows.Forms.PictureBox();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
@@ -77,7 +78,7 @@ namespace practika_kozlova
             this.textBox2.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.textBox2.Location = new System.Drawing.Point(11, 30);
             this.textBox2.Name = "textBox2";
-            this.textBox2.Size = new System.Drawing.Size(299, 26);
+            this.textBox2.Size = new System.Drawing.Size(589, 26);
             this.textBox2.TabIndex = 205;
             this.textBox2.TextChanged += new System.EventHandler(this.textBox2_LiveSearch_TextChanged);
             // 
@@ -117,7 +118,7 @@ namespace practika_kozlova
             this.dataGridView1.RowHeadersVisible = false;
             this.dataGridView1.RowTemplate.Height = 100;
             this.dataGridView1.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dataGridView1.Size = new System.Drawing.Size(1009, 238);
+            this.dataGridView1.Size = new System.Drawing.Size(1299, 359);
             this.dataGridView1.TabIndex = 206;
             this.dataGridView1.SelectionChanged += new System.EventHandler(this.dataGridView1_SelectionChanged);
             // 
@@ -128,7 +129,7 @@ namespace practika_kozlova
             this.button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.button1.Font = new System.Drawing.Font("Georgia", 15.75F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.button1.ForeColor = System.Drawing.Color.DarkGreen;
-            this.button1.Location = new System.Drawing.Point(267, 658);
+            this.button1.Location = new System.Drawing.Point(267, 779);
             this.button1.Name = "button1";
             this.button1.Size = new System.Drawing.Size(219, 59);
             this.button1.TabIndex = 207;
@@ -143,7 +144,7 @@ namespace practika_kozlova
             this.button2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.button2.Font = new System.Drawing.Font("Georgia", 15.75F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.button2.ForeColor = System.Drawing.Color.DarkGreen;
-            this.button2.Location = new System.Drawing.Point(11, 658);
+            this.button2.Location = new System.Drawing.Point(11, 779);
             this.button2.Name = "button2";
             this.button2.Size = new System.Drawing.Size(219, 59);
             this.button2.TabIndex = 208;
@@ -158,7 +159,7 @@ namespace practika_kozlova
             this.button3.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.button3.Font = new System.Drawing.Font("Georgia", 15.75F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.button3.ForeColor = System.Drawing.Color.DarkGreen;
-            this.button3.Location = new System.Drawing.Point(517, 658);
+            this.button3.Location = new System.Drawing.Point(517, 779);
             this.button3.Name = "button3";
             this.button3.Size = new System.Drawing.Size(219, 59);
             this.button3.TabIndex = 209;
@@ -197,7 +198,7 @@ namespace practika_kozlova
             this.label3.BackColor = System.Drawing.Color.DarkSeaGreen;
             this.label3.Font = new System.Drawing.Font("Georgia", 12F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.label3.ForeColor = System.Drawing.Color.DarkGreen;
-            this.label3.Location = new System.Drawing.Point(16, 341);
+            this.label3.Location = new System.Drawing.Point(16, 462);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(143, 18);
             this.label3.TabIndex = 213;
@@ -210,7 +211,7 @@ namespace practika_kozlova
             this.label4.BackColor = System.Drawing.Color.DarkSeaGreen;
             this.label4.Font = new System.Drawing.Font("Georgia", 12F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.label4.ForeColor = System.Drawing.Color.DarkGreen;
-            this.label4.Location = new System.Drawing.Point(17, 377);
+            this.label4.Location = new System.Drawing.Point(17, 498);
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(77, 18);
             this.label4.TabIndex = 214;
@@ -223,7 +224,7 @@ namespace practika_kozlova
             this.label5.BackColor = System.Drawing.Color.DarkSeaGreen;
             this.label5.Font = new System.Drawing.Font("Georgia", 12F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.label5.ForeColor = System.Drawing.Color.DarkGreen;
-            this.label5.Location = new System.Drawing.Point(16, 419);
+            this.label5.Location = new System.Drawing.Point(16, 540);
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(56, 18);
             this.label5.TabIndex = 215;
@@ -236,7 +237,7 @@ namespace practika_kozlova
             this.label6.BackColor = System.Drawing.Color.DarkSeaGreen;
             this.label6.Font = new System.Drawing.Font("Georgia", 12F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.label6.ForeColor = System.Drawing.Color.DarkGreen;
-            this.label6.Location = new System.Drawing.Point(16, 456);
+            this.label6.Location = new System.Drawing.Point(16, 577);
             this.label6.Name = "label6";
             this.label6.Size = new System.Drawing.Size(175, 18);
             this.label6.TabIndex = 216;
@@ -249,7 +250,7 @@ namespace practika_kozlova
             this.label7.BackColor = System.Drawing.Color.DarkSeaGreen;
             this.label7.Font = new System.Drawing.Font("Georgia", 12F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.label7.ForeColor = System.Drawing.Color.DarkGreen;
-            this.label7.Location = new System.Drawing.Point(15, 500);
+            this.label7.Location = new System.Drawing.Point(15, 621);
             this.label7.Name = "label7";
             this.label7.Size = new System.Drawing.Size(152, 18);
             this.label7.TabIndex = 217;
@@ -262,7 +263,7 @@ namespace practika_kozlova
             this.label8.BackColor = System.Drawing.Color.DarkSeaGreen;
             this.label8.Font = new System.Drawing.Font("Georgia", 12F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.label8.ForeColor = System.Drawing.Color.DarkGreen;
-            this.label8.Location = new System.Drawing.Point(16, 541);
+            this.label8.Location = new System.Drawing.Point(16, 662);
             this.label8.Name = "label8";
             this.label8.Size = new System.Drawing.Size(118, 18);
             this.label8.TabIndex = 218;
@@ -272,7 +273,7 @@ namespace practika_kozlova
             // 
             this.textBox1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.textBox1.Font = new System.Drawing.Font("Georgia", 12F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.textBox1.Location = new System.Drawing.Point(213, 338);
+            this.textBox1.Location = new System.Drawing.Point(213, 459);
             this.textBox1.Name = "textBox1";
             this.textBox1.Size = new System.Drawing.Size(356, 26);
             this.textBox1.TabIndex = 219;
@@ -281,7 +282,7 @@ namespace practika_kozlova
             // 
             this.textBox4.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.textBox4.Font = new System.Drawing.Font("Georgia", 12F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.textBox4.Location = new System.Drawing.Point(215, 416);
+            this.textBox4.Location = new System.Drawing.Point(215, 537);
             this.textBox4.Name = "textBox4";
             this.textBox4.Size = new System.Drawing.Size(179, 26);
             this.textBox4.TabIndex = 220;
@@ -290,7 +291,7 @@ namespace practika_kozlova
             // 
             this.textBox7.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.textBox7.Font = new System.Drawing.Font("Georgia", 12F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.textBox7.Location = new System.Drawing.Point(216, 453);
+            this.textBox7.Location = new System.Drawing.Point(216, 574);
             this.textBox7.Name = "textBox7";
             this.textBox7.Size = new System.Drawing.Size(179, 26);
             this.textBox7.TabIndex = 221;
@@ -302,7 +303,7 @@ namespace practika_kozlova
             this.label10.BackColor = System.Drawing.Color.DarkSeaGreen;
             this.label10.Font = new System.Drawing.Font("Georgia", 12F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.label10.ForeColor = System.Drawing.Color.DarkGreen;
-            this.label10.Location = new System.Drawing.Point(15, 584);
+            this.label10.Location = new System.Drawing.Point(15, 705);
             this.label10.Name = "label10";
             this.label10.Size = new System.Drawing.Size(111, 18);
             this.label10.TabIndex = 222;
@@ -315,7 +316,7 @@ namespace practika_kozlova
             this.label11.BackColor = System.Drawing.Color.DarkSeaGreen;
             this.label11.Font = new System.Drawing.Font("Georgia", 12F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.label11.ForeColor = System.Drawing.Color.DarkGreen;
-            this.label11.Location = new System.Drawing.Point(15, 625);
+            this.label11.Location = new System.Drawing.Point(15, 746);
             this.label11.Name = "label11";
             this.label11.Size = new System.Drawing.Size(162, 18);
             this.label11.TabIndex = 223;
@@ -325,7 +326,7 @@ namespace practika_kozlova
             // 
             this.textBox12.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.textBox12.Font = new System.Drawing.Font("Georgia", 12F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.textBox12.Location = new System.Drawing.Point(215, 622);
+            this.textBox12.Location = new System.Drawing.Point(215, 743);
             this.textBox12.Name = "textBox12";
             this.textBox12.Size = new System.Drawing.Size(176, 26);
             this.textBox12.TabIndex = 224;
@@ -335,7 +336,7 @@ namespace practika_kozlova
             this.comboBox1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.comboBox1.Font = new System.Drawing.Font("Georgia", 12F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.comboBox1.FormattingEnabled = true;
-            this.comboBox1.Location = new System.Drawing.Point(216, 497);
+            this.comboBox1.Location = new System.Drawing.Point(216, 618);
             this.comboBox1.Name = "comboBox1";
             this.comboBox1.Size = new System.Drawing.Size(178, 26);
             this.comboBox1.TabIndex = 225;
@@ -345,7 +346,7 @@ namespace practika_kozlova
             this.comboBox2.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.comboBox2.Font = new System.Drawing.Font("Georgia", 12F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.comboBox2.FormattingEnabled = true;
-            this.comboBox2.Location = new System.Drawing.Point(215, 538);
+            this.comboBox2.Location = new System.Drawing.Point(215, 659);
             this.comboBox2.Name = "comboBox2";
             this.comboBox2.Size = new System.Drawing.Size(178, 26);
             this.comboBox2.TabIndex = 226;
@@ -357,7 +358,7 @@ namespace practika_kozlova
             this.button5.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.button5.Font = new System.Drawing.Font("Georgia", 15.75F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.button5.ForeColor = System.Drawing.Color.DarkGreen;
-            this.button5.Location = new System.Drawing.Point(771, 658);
+            this.button5.Location = new System.Drawing.Point(1061, 779);
             this.button5.Name = "button5";
             this.button5.Size = new System.Drawing.Size(219, 59);
             this.button5.TabIndex = 227;
@@ -370,7 +371,7 @@ namespace practika_kozlova
             this.comboBox3.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.comboBox3.Font = new System.Drawing.Font("Georgia", 12F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.comboBox3.FormattingEnabled = true;
-            this.comboBox3.Location = new System.Drawing.Point(213, 581);
+            this.comboBox3.Location = new System.Drawing.Point(213, 702);
             this.comboBox3.Name = "comboBox3";
             this.comboBox3.Size = new System.Drawing.Size(178, 26);
             this.comboBox3.TabIndex = 228;
@@ -400,23 +401,13 @@ namespace practika_kozlova
             this.button6.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.button6.Font = new System.Drawing.Font("Georgia", 12F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.button6.ForeColor = System.Drawing.Color.DarkGreen;
-            this.button6.Location = new System.Drawing.Point(744, 322);
+            this.button6.Location = new System.Drawing.Point(1034, 443);
             this.button6.Name = "button6";
             this.button6.Size = new System.Drawing.Size(252, 32);
             this.button6.TabIndex = 232;
             this.button6.Text = "выбрать изображение";
             this.button6.UseVisualStyleBackColor = false;
             this.button6.Click += new System.EventHandler(this.button6_Click_1);
-            // 
-            // pictureBox1
-            // 
-            this.pictureBox1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.pictureBox1.Location = new System.Drawing.Point(494, 369);
-            this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(502, 283);
-            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pictureBox1.TabIndex = 233;
-            this.pictureBox1.TabStop = false;
             // 
             // btnPrevPage
             // 
@@ -425,7 +416,7 @@ namespace practika_kozlova
             this.btnPrevPage.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnPrevPage.Font = new System.Drawing.Font("Georgia", 12F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.btnPrevPage.ForeColor = System.Drawing.Color.DarkGreen;
-            this.btnPrevPage.Location = new System.Drawing.Point(213, 303);
+            this.btnPrevPage.Location = new System.Drawing.Point(213, 424);
             this.btnPrevPage.Name = "btnPrevPage";
             this.btnPrevPage.Size = new System.Drawing.Size(82, 30);
             this.btnPrevPage.TabIndex = 235;
@@ -440,7 +431,7 @@ namespace practika_kozlova
             this.btnNextPage.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnNextPage.Font = new System.Drawing.Font("Georgia", 12F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.btnNextPage.ForeColor = System.Drawing.Color.DarkGreen;
-            this.btnNextPage.Location = new System.Drawing.Point(587, 303);
+            this.btnNextPage.Location = new System.Drawing.Point(587, 424);
             this.btnNextPage.Name = "btnNextPage";
             this.btnNextPage.Size = new System.Drawing.Size(82, 30);
             this.btnNextPage.TabIndex = 236;
@@ -455,7 +446,7 @@ namespace practika_kozlova
             this.labelPageInfo.BackColor = System.Drawing.Color.DarkSeaGreen;
             this.labelPageInfo.Font = new System.Drawing.Font("Georgia", 12F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.labelPageInfo.ForeColor = System.Drawing.Color.DarkGreen;
-            this.labelPageInfo.Location = new System.Drawing.Point(375, 309);
+            this.labelPageInfo.Location = new System.Drawing.Point(375, 430);
             this.labelPageInfo.Name = "labelPageInfo";
             this.labelPageInfo.Size = new System.Drawing.Size(127, 18);
             this.labelPageInfo.TabIndex = 237;
@@ -477,7 +468,7 @@ namespace practika_kozlova
             this.comboBox6.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.comboBox6.Font = new System.Drawing.Font("Georgia", 12F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.comboBox6.FormattingEnabled = true;
-            this.comboBox6.Location = new System.Drawing.Point(213, 374);
+            this.comboBox6.Location = new System.Drawing.Point(213, 495);
             this.comboBox6.Name = "comboBox6";
             this.comboBox6.Size = new System.Drawing.Size(178, 26);
             this.comboBox6.TabIndex = 240;
@@ -489,18 +480,44 @@ namespace practika_kozlova
             this.labelTotalCount.BackColor = System.Drawing.Color.DarkSeaGreen;
             this.labelTotalCount.Font = new System.Drawing.Font("Georgia", 12F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(204)));
             this.labelTotalCount.ForeColor = System.Drawing.Color.DarkGreen;
-            this.labelTotalCount.Location = new System.Drawing.Point(316, 34);
+            this.labelTotalCount.Location = new System.Drawing.Point(316, 155);
             this.labelTotalCount.Name = "labelTotalCount";
             this.labelTotalCount.Size = new System.Drawing.Size(152, 18);
             this.labelTotalCount.TabIndex = 0;
             this.labelTotalCount.Text = "Всего записей: 0";
+            // 
+            // button4
+            // 
+            this.button4.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.button4.BackColor = System.Drawing.Color.DarkSeaGreen;
+            this.button4.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.button4.Font = new System.Drawing.Font("Georgia", 15.75F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.button4.ForeColor = System.Drawing.Color.DarkGreen;
+            this.button4.Location = new System.Drawing.Point(784, 779);
+            this.button4.Name = "button4";
+            this.button4.Size = new System.Drawing.Size(250, 59);
+            this.button4.TabIndex = 241;
+            this.button4.Text = "Списание товаров";
+            this.button4.UseVisualStyleBackColor = false;
+            this.button4.Click += new System.EventHandler(this.button4_Click);
+            // 
+            // pictureBox1
+            // 
+            this.pictureBox1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
+            this.pictureBox1.Location = new System.Drawing.Point(784, 490);
+            this.pictureBox1.Name = "pictureBox1";
+            this.pictureBox1.Size = new System.Drawing.Size(502, 283);
+            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBox1.TabIndex = 233;
+            this.pictureBox1.TabStop = false;
             // 
             // Товары
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.LightGreen;
-            this.ClientSize = new System.Drawing.Size(1008, 729);
+            this.ClientSize = new System.Drawing.Size(1298, 850);
+            this.Controls.Add(this.button4);
             this.Controls.Add(this.labelTotalCount);
             this.Controls.Add(this.comboBox6);
             this.Controls.Add(this.label9);
@@ -582,5 +599,6 @@ namespace practika_kozlova
         private System.Windows.Forms.Label label9;
         private System.Windows.Forms.ComboBox comboBox6;
         private System.Windows.Forms.Label labelTotalCount;
+        private System.Windows.Forms.Button button4;
     }
 }

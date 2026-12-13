@@ -77,10 +77,11 @@ namespace practika_kozlova
             selectedId = 0;
         }
         private void Товары_Load_1(object sender, EventArgs e)
-        {
+        {// ===== ОГРАНИЧЕНИЯ ПО РОЛЯМ =====
             // ===== ОГРАНИЧЕНИЯ ПО РОЛЯМ =====
             if (DataBaseHelper.CurrentUserRole == 1 || DataBaseHelper.CurrentUserRole == 3) // Продавец И АДМИН
             {
+                button4.Enabled = false; // Кнопка "Списание" доступна только товароведу
                 button1.Enabled = false; // Кнопка "Добавить"
                 button2.Enabled = false; // Кнопка "Редактировать"
                 button3.Enabled = false; // Кнопка "Удалить"
@@ -780,6 +781,16 @@ namespace practika_kozlova
         {
             currentSearch = textBox2.Text.Trim();
             currentPage = 1;
+            LoadProducts();
+        }
+
+        private void button4_Click(object sender, EventArgs e)
+        {
+            using (var writeOffForm = new СписаниеТоваров())
+            {
+                writeOffForm.ShowDialog(this);
+            }
+            // Обновляем список товаров после закрытия формы списания, чтобы увидеть актуальные остатки
             LoadProducts();
         }
     }
