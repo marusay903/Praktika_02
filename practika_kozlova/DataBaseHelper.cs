@@ -1,6 +1,7 @@
 ﻿using MySql.Data.MySqlClient;
 using System;
 using System.Configuration;
+using System.Diagnostics;
 using System.Security.Cryptography;
 using System.Text;
 using System.Windows.Forms;
@@ -292,7 +293,40 @@ namespace PR32
             }
             return false;
         }
+        public static int InactivityTimeoutSeconds
+        {
+            get
+            {
+                string val = ConfigurationManager.AppSettings["InactivityTimeoutSeconds"];
+                if (int.TryParse(val, out int seconds) && seconds >= 5)
+                    return seconds;
+                return 30;
+            }
+        }
 
+        // Сохранение времени бездействия в App.config (.exe.config)
+        public static void SaveInactivityTimeout(int seconds)
+        {
+            if (seconds < 5) seconds = 30;
+            try
+            {
+                Configuration config = ConfigurationManager.OpenExeConfiguration(ConfigurationUserLevel.None);
+                if (config.AppSettings.Settings["InactivityTimeoutSeconds"] != null)
+                {
+                    config.AppSettings.Settings["InactivityTimeoutSeconds"].Value = seconds.ToString();
+                }
+                else
+                {
+                    config.AppSettings.Settings.Add("InactivityTimeoutSeconds", seconds.ToString());
+                }
+                config.Save(ConfigurationSaveMode.Modified);
+                ConfigurationManager.RefreshSection("appSettings");
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"Ошибка сохранения таймаута: {ex.Message}");
+            }
+        }
         public static void ClearCurrentUser()
         {
             CurrentUserId = 0;

@@ -38,6 +38,7 @@ namespace practika_kozlova
                 textBox4.Text = "root";
                 textBox5.Text = "";
             }
+            numericUpDownTimeout.Value = DataBaseHelper.InactivityTimeoutSeconds;
         }
 
         private string BuildConnectionString()
@@ -71,7 +72,7 @@ namespace practika_kozlova
             {
                 DataBaseHelper.SaveConnectionString(newConnString);
                 IsConnected = true;
-
+                DataBaseHelper.SaveInactivityTimeout((int)numericUpDownTimeout.Value);
                 MessageBox.Show("Подключение к MySQL успешно установлено и сохранено!", "Успех",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
                 this.DialogResult = DialogResult.OK;
