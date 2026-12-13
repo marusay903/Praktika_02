@@ -44,7 +44,6 @@ namespace practika_kozlova
 
             // Кол-во на складе: только цифры, максимум 2 цифры
             textBox12.KeyPress += OnlyDigits_KeyPress;
-            textBox12.TextChanged += textBoxDigits2_TextChanged;
 
             // Производитель, поставщик, категория — только выбор из списка
             comboBox1.DropDownStyle = ComboBoxStyle.DropDownList;
@@ -58,7 +57,7 @@ namespace practika_kozlova
             textBox2.MaxLength = 25;
             textBox4.MaxLength = 7;
             textBox7.MaxLength = 2;
-            textBox12.MaxLength = 3;
+            textBox12.MaxLength = 5;
 
             textBox2.KeyPress += OnlyLettersAndDigits_KeyPress;
             ClearFormFields();
@@ -246,25 +245,36 @@ namespace practika_kozlova
 
             if (dataGridView1.Columns.Count == 0)
             {
-                foreach (DataColumn col in allProducts.Columns)
+                // Колонка 1: Фото товара
+                DataGridViewImageColumn imgCol = new DataGridViewImageColumn
                 {
-                    if (col.ColumnName == "Фото")
-                    {
-                        DataGridViewImageColumn imgCol = new DataGridViewImageColumn
-                        {
-                            Name = "Фото",
-                            HeaderText = "Фото",
-                            ImageLayout = DataGridViewImageCellLayout.Zoom
-                        };
-                        dataGridView1.Columns.Add(imgCol);
-                    }
-                    else
-                    {
-                        dataGridView1.Columns.Add(col.ColumnName, col.ColumnName);
-                    }
-                }
-                if (dataGridView1.Columns["ID"] != null)
-                    dataGridView1.Columns["ID"].Visible = false;
+                    Name = "Фото",
+                    HeaderText = "Фото",
+                    ImageLayout = DataGridViewImageCellLayout.Zoom,
+                    FillWeight = 25
+                };
+                dataGridView1.Columns.Add(imgCol);
+
+                // Колонка 2: Информация о товаре (Наименование, описание, производитель, цена)
+                var infoCol = new DataGridViewTextBoxColumn
+                {
+                    Name = "Информация",
+                    HeaderText = "Информация о товаре",
+                    FillWeight = 55
+                };
+                infoCol.DefaultCellStyle.WrapMode = DataGridViewTriState.True;
+                dataGridView1.Columns.Add(infoCol);
+
+                // Колонка 3: Размер скидки
+                var discountCol = new DataGridViewTextBoxColumn
+                {
+                    Name = "Скидка",
+                    HeaderText = "Размер скидки",
+                    FillWeight = 20
+                };
+                discountCol.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
+                discountCol.DefaultCellStyle.Font = new Font("Georgia", 14F, FontStyle.Bold);
+                dataGridView1.Columns.Add(discountCol);
             }
 
             int start = (currentPage - 1) * PageSize;
@@ -273,19 +283,34 @@ namespace practika_kozlova
             for (int i = start; i < end; i++)
             {
                 var row = allProducts.Rows[i];
-                object[] vals = new object[allProducts.Columns.Count];
 
-                for (int c = 0; c < allProducts.Columns.Count; c++)
-                {
-                    vals[c] = (allProducts.Columns[c].ColumnName == "Фото")
-                        ? GetImageOrDefault(row[c])
-                        : row[c];
-                }
+                Image img = GetImageOrDefault(row["Фото"]);
 
-                int rowIndex = dataGridView1.Rows.Add(vals);
+                string name = row["Наименование"]?.ToString() ?? "";
+                string model = row["Модель"]?.ToString() ?? "-";
+                string category = row["Категория"]?.ToString() ?? "-";
+                string speed = row["Макс. скорость"]?.ToString() ?? "-";
+                int stock = row["Кол-во"] != DBNull.Value ? Convert.ToInt32(row["Кол-во"]) : 0;
+                string manufacturer = row["Производитель"]?.ToString() ?? "-";
+                string price = row["Цена"]?.ToString() ?? "0";
 
-                // Условное форматирование: если кол-во на складе < 5 — выделяем строку красным цветом
-                if (row["Кол-во"] != DBNull.Value && Convert.ToInt32(row["Кол-во"]) < 5)
+                // Формируем текст второй колонки строго по макету
+                string infoText =
+                    $"{name}\n" +
+                    $"Описание: Модель {model}, категория: {category}, макс. скорость: {speed} км/ч (остаток: {stock} шт.)\n" +
+                    $"Производитель: {manufacturer}\n" +
+                    $"Цена: {price} руб.";
+
+                // Программный расчет скидки от количества на складе
+                int discount = CalculateDiscount(stock);
+                string discountText = discount > 0 ? $"Скидка\n{discount}%" : "Без скидки\n(0%)";
+
+                int rowIndex = dataGridView1.Rows.Add(img, infoText, discountText);
+                // Сохраняем строку данных в Tag строки таблицы для удобного редактирования
+                dataGridView1.Rows[rowIndex].Tag = row;
+
+                // Выделение строки при критически малом остатке (< 5 шт.)
+                if (stock < 5)
                 {
                     dataGridView1.Rows[rowIndex].DefaultCellStyle.BackColor = Color.LightCoral;
                     dataGridView1.Rows[rowIndex].DefaultCellStyle.ForeColor = Color.White;
@@ -428,9 +453,9 @@ namespace practika_kozlova
                 MessageBox.Show("Максимальная скорость должна содержать от 1 до 2 символов!", "Ошибка ввода", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
-            if (textBox12.Text.Length < 1 || textBox12.Text.Length > 3)
+            if (textBox12.Text.Length < 1 || textBox12.Text.Length > 5)
             {
-                MessageBox.Show("Количество на складе должно содержать от 1 до 3 символов!", "Ошибка ввода", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Количество на складе должно содержать от 1 до 5 символов!", "Ошибка ввода", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
@@ -452,6 +477,8 @@ namespace practika_kozlova
             decimal price = decimal.Parse(textBox4.Text);
             int stock = int.Parse(textBox12.Text);
             int maxSpeed = int.Parse(textBox7.Text);
+            int discount = CalculateDiscount(stock); // Автоматический расчёт скидки
+
             string checkName = textBox1.Text.Trim();
             int checkModelId = Convert.ToInt32(comboBox6.SelectedValue);
             var duplicateCheck = DataBaseHelper.GetTable(
@@ -467,7 +494,7 @@ namespace practika_kozlova
             (products_name, products_models_id, products_price, products_stock_quantity,
             products_max_speed, products_manifacturer_id, products_categories_id,
             products_supplier_id, product_discount, products_image)
-            VALUES(@n, @m, @p, @qty, @spd, @man, @cat, @sup, 0, @img)";
+            VALUES(@n, @m, @p, @qty, @spd, @man, @cat, @sup, @disc, @img)";
             DataBaseHelper.ExecuteNonQuery(q,
             new MySqlParameter("@n", checkName),
             new MySqlParameter("@m", checkModelId),
@@ -477,6 +504,7 @@ namespace practika_kozlova
             new MySqlParameter("@man", comboBox1.SelectedValue),
             new MySqlParameter("@cat", comboBox3.SelectedValue),
             new MySqlParameter("@sup", comboBox2.SelectedValue),
+            new MySqlParameter("@disc", discount),
             new MySqlParameter("@img", (object)currentImagePath ?? DBNull.Value));
             LoadProducts();
             LoadComboBoxes();
@@ -517,29 +545,30 @@ namespace practika_kozlova
                 MessageBox.Show("Максимальная скорость должна содержать от 1 до 2 символов!", "Ошибка ввода", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
-            if (textBox12.Text.Length < 1 || textBox12.Text.Length > 3)
+            if (textBox12.Text.Length < 1 || textBox12.Text.Length > 5)
             {
-                MessageBox.Show("Количество на складе должно содержать от 1 до 3 символов!", "Ошибка ввода", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Количество на складе должно содержать от 1 до 5 символов!", "Ошибка ввода", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
             decimal price = decimal.Parse(textBox4.Text);
             int stock = int.Parse(textBox12.Text);
             int maxSpeed = int.Parse(textBox7.Text);
+            int discount = CalculateDiscount(stock); // Пересчитываем скидку от нового количества
             int checkModelId = Convert.ToInt32(comboBox6.SelectedValue);
 
             // --- ПРОВЕРКА, БЫЛИ ЛИ ВНЕСЕНЫ ИЗМЕНЕНИЯ ---
-            var row = dataGridView1.CurrentRow;
-            if (row != null && currentImagePath == null)
+            var dataRow = dataGridView1.CurrentRow?.Tag as DataRow;
+            if (dataRow != null && currentImagePath == null)
             {
-                string oldName = row.Cells["Наименование"].Value?.ToString().Trim() ?? "";
-                string oldModel = row.Cells["Модель"].Value?.ToString().Trim() ?? "";
-                decimal oldPrice = row.Cells["Цена"].Value != DBNull.Value ? Convert.ToDecimal(row.Cells["Цена"].Value) : 0;
-                int oldSpeed = row.Cells["Макс. скорость"].Value != DBNull.Value ? Convert.ToInt32(row.Cells["Макс. скорость"].Value) : 0;
-                int oldStock = row.Cells["Кол-во"].Value != DBNull.Value ? Convert.ToInt32(row.Cells["Кол-во"].Value) : 0;
-                string oldMan = row.Cells["Производитель"].Value?.ToString().Trim() ?? "";
-                string oldSup = row.Cells["Поставщик"].Value?.ToString().Trim() ?? "";
-                string oldCat = row.Cells["Категория"].Value?.ToString().Trim() ?? "";
+                string oldName = dataRow["Наименование"]?.ToString().Trim() ?? "";
+                string oldModel = dataRow["Модель"]?.ToString().Trim() ?? "";
+                decimal oldPrice = dataRow["Цена"] != DBNull.Value ? Convert.ToDecimal(dataRow["Цена"]) : 0;
+                int oldSpeed = dataRow["Макс. скорость"] != DBNull.Value ? Convert.ToInt32(dataRow["Макс. скорость"]) : 0;
+                int oldStock = dataRow["Кол-во"] != DBNull.Value ? Convert.ToInt32(dataRow["Кол-во"]) : 0;
+                string oldMan = dataRow["Производитель"]?.ToString().Trim() ?? "";
+                string oldSup = dataRow["Поставщик"]?.ToString().Trim() ?? "";
+                string oldCat = dataRow["Категория"]?.ToString().Trim() ?? "";
 
                 if (oldName == textBox1.Text.Trim() &&
                     oldModel == comboBox6.Text.Trim() &&
@@ -580,7 +609,7 @@ namespace practika_kozlova
             products_name=@n, products_models_id=@m, products_price=@p,
             products_stock_quantity=@qty, products_max_speed=@spd,
             products_manifacturer_id=@man, products_categories_id=@cat,
-            products_supplier_id=@sup, products_image=@img
+            products_supplier_id=@sup, product_discount=@disc, products_image=@img
             WHERE products_id=@id";
 
                 DataBaseHelper.ExecuteNonQuery(q,
@@ -592,6 +621,7 @@ namespace practika_kozlova
                     new MySqlParameter("@man", comboBox1.SelectedValue),
                     new MySqlParameter("@cat", comboBox3.SelectedValue),
                     new MySqlParameter("@sup", comboBox2.SelectedValue),
+                    new MySqlParameter("@disc", discount),
                     new MySqlParameter("@img", (object)imagePathToSave ?? DBNull.Value),
                     new MySqlParameter("@id", selectedId));
 
@@ -716,30 +746,34 @@ namespace practika_kozlova
         {
             if (currentPage < totalPages) { currentPage++; RenderPage(); }
         }
-
+        // Программный расчет скидки исходя из количества товара на складе
+        private int CalculateDiscount(int stockQuantity)
+        {
+            if (stockQuantity > 1000) return 20;
+            if (stockQuantity > 500) return 15;
+            if (stockQuantity > 200) return 10;
+            return 0;
+        }
         private void dataGridView1_SelectionChanged(object sender, EventArgs e)
         {
             if (isLoading || dataGridView1.SelectedRows.Count == 0 || dataGridView1.CurrentRow == null) return;
-            var row = dataGridView1.CurrentRow;
-            selectedId = Convert.ToInt32(row.Cells["ID"].Value);
-            textBox1.Text = row.Cells["Наименование"].Value?.ToString();
-            comboBox6.Text = row.Cells["Модель"].Value?.ToString();
-            textBox4.Text = row.Cells["Цена"].Value?.ToString();
-            textBox7.Text = row.Cells["Макс. скорость"].Value?.ToString();
-            textBox12.Text = row.Cells["Кол-во"].Value?.ToString();
-            if (row.Cells["Производитель"].Value != null)
-                comboBox1.Text = row.Cells["Производитель"].Value.ToString();
-            if (row.Cells["Поставщик"].Value != null)
-                comboBox2.Text = row.Cells["Поставщик"].Value.ToString();
-            if (row.Cells["Категория"].Value != null)
-                comboBox3.Text = row.Cells["Категория"].Value.ToString();
+            if (!(dataGridView1.CurrentRow.Tag is DataRow row)) return;
+
+            selectedId = Convert.ToInt32(row["ID"]);
+            textBox1.Text = row["Наименование"]?.ToString();
+            comboBox6.Text = row["Модель"]?.ToString();
+            textBox4.Text = row["Цена"]?.ToString();
+            textBox7.Text = row["Макс. скорость"]?.ToString();
+            textBox12.Text = row["Кол-во"]?.ToString();
+            if (row["Производитель"] != DBNull.Value)
+                comboBox1.Text = row["Производитель"].ToString();
+            if (row["Поставщик"] != DBNull.Value)
+                comboBox2.Text = row["Поставщик"].ToString();
+            if (row["Категория"] != DBNull.Value)
+                comboBox3.Text = row["Категория"].ToString();
+
             currentImagePath = null;
-            string qImg = "SELECT products_image FROM products WHERE products_id = @id";
-            var dtImg = DataBaseHelper.GetTable(qImg, new MySqlParameter("@id", selectedId));
-            if (dtImg.Rows.Count > 0)
-                pictureBox1.Image = GetImageOrDefault(dtImg.Rows[0]["products_image"]);
-            else
-                pictureBox1.Image = Properties.Resources.no_image;
+            pictureBox1.Image = GetImageOrDefault(row["Фото"]);
         }
 
         private void textBox2_LiveSearch_TextChanged(object sender, EventArgs e)
