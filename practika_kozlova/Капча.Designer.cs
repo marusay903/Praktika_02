@@ -37,6 +37,7 @@ namespace practika_kozlova
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.labelBlock = new System.Windows.Forms.Label();
             this.timer1 = new System.Windows.Forms.Timer(this.components);
+            this.button2 = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
             // 
@@ -98,12 +99,22 @@ namespace practika_kozlova
             this.labelBlock.Size = new System.Drawing.Size(0, 18);
             this.labelBlock.TabIndex = 12;
             // 
+            // button2
+            // 
+            this.button2.Image = ((System.Drawing.Image)(resources.GetObject("button2.Image")));
+            this.button2.Location = new System.Drawing.Point(488, 325);
+            this.button2.Name = "button2";
+            this.button2.Size = new System.Drawing.Size(75, 69);
+            this.button2.TabIndex = 13;
+            this.button2.UseVisualStyleBackColor = true;
+            // 
             // Капча
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.LightGreen;
             this.ClientSize = new System.Drawing.Size(599, 436);
+            this.Controls.Add(this.button2);
             this.Controls.Add(this.labelBlock);
             this.Controls.Add(this.textBox1);
             this.Controls.Add(this.button1);
@@ -129,5 +140,6 @@ namespace practika_kozlova
         private System.Windows.Forms.PictureBox pictureBox1;
         private System.Windows.Forms.Label labelBlock;
         private System.Windows.Forms.Timer timer1;
+        private System.Windows.Forms.Button button2;
     }
 }

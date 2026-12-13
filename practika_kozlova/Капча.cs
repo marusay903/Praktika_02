@@ -14,12 +14,13 @@ namespace practika_kozlova
             { "captcha2", "B78Q" },
             { "captcha3", "B5NT" },
             { "captcha4", "P3XQ" },
-            { "captcha5", "F4WZ" }
+            { "captcha5", "F4WZ" },
+            { "captcha6", "B5Q9" }
         };
-
+        private string currentCaptchaKey = null;
         private string currentCaptchaAnswer = null;
         private int blockSecondsLeft = 0;
-
+        private readonly Random rnd = new Random();
         public bool IsCaptchaPassed { get; private set; } = false;
 
         public Капча()
@@ -27,25 +28,26 @@ namespace practika_kozlova
             InitializeComponent();
             ShowCaptcha();
 
-            // На всякий случай привяжем обработчик (если в дизайнере не привязан)
-            timer1.Tick -= timerBlock_Tick;   // защита от двойной привязки
+            timer1.Tick -= timerBlock_Tick;
             timer1.Tick += timerBlock_Tick;
             timer1.Interval = 1000;
+
+            button2.Click -= button2_Click;
+            button2.Click += button2_Click;
         }
 
         private void ShowCaptcha()
         {
-            var rnd = new Random();
-            int index = rnd.Next(CaptchaAnswers.Count);
+            var keys = new List<string>(CaptchaAnswers.Keys);
+            string resourceName;
 
-            string resourceName = null;
-            int i = 0;
-            foreach (var key in CaptchaAnswers.Keys)
+            // Выбираем новую картинку, чтобы она не совпадала с текущей
+            do
             {
-                if (i == index) { resourceName = key; break; }
-                i++;
-            }
+                resourceName = keys[rnd.Next(keys.Count)];
+            } while (keys.Count > 1 && resourceName == currentCaptchaKey);
 
+            currentCaptchaKey = resourceName;
             currentCaptchaAnswer = CaptchaAnswers[resourceName];
 
             if (pictureBox1.Image != null)
@@ -53,13 +55,16 @@ namespace practika_kozlova
 
             pictureBox1.Image =
                 (Image)Properties.Resources.ResourceManager.GetObject(resourceName);
+
+            textBox1.Clear();
         }
         private void BlockLogin(int seconds)
         {
             blockSecondsLeft = seconds;
 
-            button1.Enabled = false;   // Отправить
-            textBox1.Enabled = false;  // поле ввода капчи
+            button1.Enabled = false;
+            button2.Enabled = false;
+            textBox1.Enabled = false;
 
             labelBlock.Text = $"Попробуйте снова через {blockSecondsLeft} сек.";
             labelBlock.Visible = true;
@@ -77,12 +82,13 @@ namespace practika_kozlova
                 labelBlock.Visible = false;
 
                 button1.Enabled = true;
+                button2.Enabled = true;
                 textBox1.Enabled = true;
 
                 textBox1.Clear();
                 textBox1.Focus();
 
-                ShowCaptcha();   // новая картинка
+                ShowCaptcha();
             }
             else
             {
@@ -106,15 +112,19 @@ namespace practika_kozlova
                 MessageBox.Show("Капча введена неверно. Попробуйте снова!", "Ошибка!",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
 
-                // ❗ Блокировка на 10 секунд ЗДЕСЬ, на форме Капчи
                 BlockLogin(10);
                 return;
             }
 
-            // Верно → закрываем с успехом
             IsCaptchaPassed = true;
             this.DialogResult = DialogResult.OK;
             this.Close();
+        }
+
+        private void button2_Click(object sender, EventArgs e)
+        {
+            ShowCaptcha();
+            textBox1.Focus();
         }
     }
 }
