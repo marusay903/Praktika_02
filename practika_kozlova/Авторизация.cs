@@ -13,46 +13,48 @@ namespace practika_kozlova
         public Авторизация()
         {
             InitializeComponent();
-            textBox7.UseSystemPasswordChar = true;
-            textBox4.MaxLength = 25;
+            textBox7.UseSystemPasswordChar = true; // Скрытие ввода пароля
             textBox7.MaxLength = 25;
-
-            textBox4.KeyPress += Login_KeyPress;
             textBox7.KeyPress += Password_KeyPress;
+
+            LoadUsersList();
         }
-        private void Login_KeyPress(object sender, KeyPressEventArgs e)
+        private void LoadUsersList()
         {
-            char c = e.KeyChar;
-            if (char.IsControl(c)) return;
-            bool isRu = (c >= 'А' && c <= 'я') || c == 'Ё' || c == 'ё';
-            bool isEn = (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z');
-            bool isDigit = char.IsDigit(c);
-            bool isAllowedSpec = c == '_' || c == '.' || c == '-'|| c == '@';
-            if (!isRu && !isEn && !isDigit && !isAllowedSpec)
-                e.Handled = true;
+            var usersTable = DataBaseHelper.GetUsersForLogin();
+            comboBox1.DataSource = usersTable;
+            comboBox1.DisplayMember = "users_fio";   // Отображаем ФИО
+            comboBox1.ValueMember = "users_login";   // Обрабатываем логин
         }
 
         private void Password_KeyPress(object sender, KeyPressEventArgs e)
         {
             char c = e.KeyChar;
             if (char.IsControl(c)) return;
-            bool isRu = (c >= 'А' && c <= 'я') || c == 'а' || c == 'я';
+            bool isRu = (c >= 'А' && c <= 'я') || c == 'Ё' || c == 'ё';
             bool isEn = (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z');
             bool isDigit = char.IsDigit(c);
             bool isAllowedSpec = c == '_' || c == '.' || c == '-'
-                || c=='!' || c == '@'|| c == ':'||c == ';'|| c == ',';
+                || c == '!' || c == '@' || c == ':' || c == ';' || c == ',';
             if (!isRu && !isEn && !isDigit && !isAllowedSpec)
                 e.Handled = true;
         }
         // Кнопка "Войти"
         private void button3_Click_1(object sender, EventArgs e)
         {
-            string login = textBox4.Text.Trim();
+            if (comboBox1.SelectedValue == null)
+            {
+                MessageBox.Show("Пожалуйста, выберите пользователя из списка", "Ошибка",
+                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            string login = comboBox1.SelectedValue.ToString();
             string password = textBox7.Text.Trim();
 
-            if (string.IsNullOrEmpty(login) || string.IsNullOrEmpty(password))
+            if (string.IsNullOrEmpty(password))
             {
-                MessageBox.Show("Пожалуйста, введите логин и пароль", "Ошибка",
+                MessageBox.Show("Пожалуйста, введите пароль", "Ошибка",
                     MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
@@ -61,11 +63,11 @@ namespace practika_kozlova
             if (failedAttempts >= 1 && !captchaPassed)
             {
                 if (!ShowCaptchaDialog())
-                    return; // пользователь закрыл капчу — прерываем
+                    return;
             }
 
             // --- РЕЗЕРВНЫЙ ВХОД ВО ВСЕ 3 РОЛИ (работает даже без подключения к БД) ---
-            if (login == "admin_res" && password == "admin1234")
+            if (login == "admin" && password == "admin")
             {
                 DataBaseHelper.CurrentUserId = 0;
                 DataBaseHelper.CurrentUserRole = 1; // Администратор
@@ -104,15 +106,12 @@ namespace practika_kozlova
                 OpenFormByRole(3);
                 return;
             }
-            // -------------------------------------------------------------------------
-
-            // Проверка логина/пароля
+            // Проверка логина и SHA256-хеша пароля в БД
             if (DataBaseHelper.AuthenticateUser(login, password))
             {
                 failedAttempts = 0;
                 captchaPassed = false;
 
-                this.Hide();
                 OpenFormByRole(DataBaseHelper.CurrentUserRole);
             }
             else
@@ -120,10 +119,12 @@ namespace practika_kozlova
                 failedAttempts++;
                 captchaPassed = false;
 
-                MessageBox.Show("Неверный логин или пароль", "Ошибка авторизации",
-                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(
+                    "Вы ввели неверный логин или пароль. Пожалуйста, проверьте ещё раз введенные данные",
+                    "Ошибка авторизации",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Error);
 
-                textBox4.Clear();
                 textBox7.Clear();
                 ShowCaptchaDialog();
             }

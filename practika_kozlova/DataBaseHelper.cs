@@ -75,7 +75,41 @@ namespace PR32
                 // Если файл конфигурации защищён от записи, настройки останутся активными в текущей сессии
             }
         }
+        public static System.Data.DataTable GetUsersForLogin()
+        {
+            var dt = new System.Data.DataTable();
+            dt.Columns.Add("users_login", typeof(string));
+            dt.Columns.Add("users_fio", typeof(string));
 
+            // Учётная запись администратора по умолчанию (не хранится в БД)
+            dt.Rows.Add("admin", "Администратор (admin)");
+
+            try
+            {
+                using (var connection = GetConnection())
+                {
+                    connection.Open();
+                    string query = "SELECT users_login, users_fio FROM users ORDER BY users_fio";
+                    using (var cmd = new MySqlCommand(query, connection))
+                    using (var reader = cmd.ExecuteReader())
+                    {
+                        while (reader.Read())
+                        {
+                            dt.Rows.Add(
+                                reader["users_login"].ToString().Trim(),
+                                reader["users_fio"].ToString().Trim()
+                            );
+                        }
+                    }
+                }
+            }
+            catch
+            {
+                // Если БД ещё не подключена, в списке останется только admin по умолчанию
+            }
+
+            return dt;
+        }
         // Проверка подключения к серверу MySQL (даже если самой БД mydb ещё нет)
         public static bool TestServerConnection(string connString = null)
         {
